@@ -1,7 +1,9 @@
 import { Router } from 'express';
-import { requestMagicLink } from '../controllers/auth.controller';
+import { requestMagicLink, verifyMagicLink } from '../controllers/auth.controller';
 
 const router = Router();
 
-router.post('/magic-link/request', requestMaigicLink);
-//verify link
+router.post('/magic-link/request', requestMagicLink);
+router.post('/magic-link/verify', verifyMagicLink)
+
+export default router;

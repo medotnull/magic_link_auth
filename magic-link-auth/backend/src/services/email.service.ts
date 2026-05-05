@@ -1,14 +1,18 @@
 import nodemailer from "nodemailer";
 
+//connection config
+//sender us 
 const transporter = nodemailer.createTransport({
-    host: process.env.SMTP_HOST,
-    port: Number(process.env.SMPT_PORT),
+    host: process.env.SMTP_HOST,                  // kaha
+    port: Number(process.env.SMPT_PORT),          // konse mail server par connect karna hai
     auth: {
-        user: process.env.SMTP_USER,
+        user: process.env.SMTP_USER,              // kis username/pass se login karna hai
         pass: process.env.SMTP_PASS,
     },
 });
 
+
+//in this function the format of email is given that will be recieved on the user's end
 export async function  sendMagicLinkEmail(to: string, link: string) {
     await transporter.sendMail({
         from: '"Auth App" <no-reply@example.com>',

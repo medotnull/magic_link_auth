@@ -6,6 +6,9 @@ import { sendMagicLinkEmail } from '../services/email.service';
 
 const MAGIC_LINK_BASE_URL = process.env.MAGIC_LINK_BASE_URL!;
 
+
+
+
 export async function requestMagicLink(req: Request, res: Response) {
     const { email } = req.body;
 
@@ -22,7 +25,10 @@ export async function requestMagicLink(req: Request, res: Response) {
     return res.status(200).json({ message: 'Magic link sent', expiresAt });
 }
 
-export async function verfiyMagicLink(req:  Request, res: Response) {
+
+
+
+export async function verifyMagicLink(req:  Request, res: Response) {
     const { token } = req.body;
 
     if (!token) {
